@@ -16,7 +16,7 @@
   </tr>
 </table>
 
-[English](./README.md) · **中文文档** · [真实样例简报](./examples/sample_digest.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+[English](./README.md) · **中文文档** · [真实样例简报](./examples/sample_digest.md) · [Agent Skills (4 项技能)](./skills/voc-radar/SKILL.md)
 
 <p align="center">
   <img src="assets/hero-demo.gif" alt="voc-radar terminal demo" width="840" />

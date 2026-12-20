@@ -16,7 +16,7 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
   </tr>
 </table>
 
-**English** · [中文文档](./README.zh-CN.md) · [Sample Live Digest](./examples/sample_digest.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+**English** · [中文文档](./README.zh-CN.md) · [Sample Live Digest](./examples/sample_digest.md) · [Agent Skills (4 skills)](./skills/voc-radar/SKILL.md)
 
 <p align="center">
   <img src="assets/hero-demo.gif" alt="voc-radar terminal demo" width="840" />
