@@ -1,0 +1,12 @@
+{
+  "name": "voc-radar",
+  "version": "0.1.0",
+  "description": "Zero-key VoC, competitor outage & user-pain radar scanning Reddit, Hacker News, GitHub Issues, RSS & Statuspage JSON with SQLite dedup and Slack/Discord/Feishu/Telegram webhooks.",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "voc-radar": {
+      "command": "uvx",
+      "args": ["voc-radar", "mcp"]
+    }
+  }
+}

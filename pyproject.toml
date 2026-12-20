@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voc-radar"
+version = "0.1.0"
+description = "Zero-key VoC & competitor outage radar CLI + MCP server + Agent Skill scanning Reddit, Hacker News, GitHub Issues, RSS, and Statuspage JSON with local SQLite dedup and Slack/Discord/Feishu/Telegram alerts."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Open Data Benchmarks", email = "tools@bestdataapi.com" }]
+dependencies = []
+keywords = [
+  "voc",
+  "voice-of-customer",
+  "competitor-monitoring",
+  "outage-radar",
+  "hacker-news",
+  "reddit",
+  "github-issues",
+  "statuspage",
+  "sqlite",
+  "webhook",
+  "slack",
+  "discord",
+  "feishu",
+  "telegram",
+  "mcp",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+voc-radar = "voc_radar.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/open-data-benchmarks/voc-radar"
+Repository = "https://github.com/open-data-benchmarks/voc-radar"
+Issues = "https://github.com/open-data-benchmarks/voc-radar/issues"
+Sponsor = "https://everyinfra.com/app?ref=d4-mag-radar-b1"
+
+[tool.setuptools.packages.find]
+include = ["voc_radar*"]

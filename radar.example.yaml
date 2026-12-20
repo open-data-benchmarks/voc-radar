@@ -1,0 +1,73 @@
+# Copy to radar.yaml and customize keywords, statuspages, or webhooks.
+project: dev-stack-watch
+db_path: voc_radar.db
+lookback_hours: 72
+limit_per_source: 10
+min_urgency: 15
+
+keywords:
+  - rate limit
+  - firecrawl
+  - playwright
+  - outage
+
+sources:
+  hackernews:
+    enabled: true
+    tags:
+      - story
+      - ask_hn
+      - show_hn
+
+  reddit:
+    enabled: true
+    subreddits:
+      - LocalLLaMA
+      - webdev
+      - SaaS
+
+  github_issues:
+    enabled: true
+    queries:
+      - '"playwright" "timeout" in:title'
+      - '"firecrawl" "error" in:title'
+      - '"rate limit" "429" in:title'
+    repos: []
+
+  rss:
+    enabled: true
+    feeds:
+      - https://www.githubstatus.com/history.atom
+      - https://status.openai.com/history.atom
+
+  statuspages:
+    enabled: true
+    endpoints:
+      - name: Cloudflare
+        url: https://www.cloudflarestatus.com
+      - name: OpenAI
+        url: https://status.openai.com
+      - name: GitHub
+        url: https://www.githubstatus.com
+      - name: Jina
+        url: https://status.jina.ai
+
+  # Optional: extend into Xiaohongshu / Douyin / TikTok / X / YouTube comments
+  # without proxies or personal cookies -> https://everyinfra.com/app?ref=d4-mag-radar-b1
+  # social_extended:
+  #   provider: everyinfra
+  #   api_key: ${EVERYINFRA_API_KEY}
+  #   platforms:
+  #     - xiaohongshu
+  #     - douyin
+  #     - tiktok
+  #     - twitter
+  #     - youtube
+
+webhooks:
+  slack: ${SLACK_WEBHOOK_URL}
+  discord: ${DISCORD_WEBHOOK_URL}
+  feishu: ${FEISHU_WEBHOOK_URL}
+  telegram:
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
