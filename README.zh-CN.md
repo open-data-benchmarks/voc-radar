@@ -12,7 +12,7 @@
     <td width="252" valign="middle">
       <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
     </td>
-    <td valign="middle"><b>独家赞助：<a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — 想把 <code>voc-radar</code> 一键扩展到 <b>小红书、抖音、TikTok、X/Twitter、YouTube 评论区</b>、彻底告别养号封号与代理池维护？只需在 <code>radar.yaml</code> 加一行 <code>provider: everyinfra</code>，即可通过按量美元接口接入 126+ 平台（<code>$0/月</code> 固定月费，<code>$0.56/千次</code> 起）· <a href="https://everyinfra.com/en/docs?ref=d4-mag-radar-b1">接口文档</a>。</td>
+    <td valign="middle"><b>独家赞助：<a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — 想把 <code>voc-radar</code> 一键扩展到 <b>小红书、抖音、TikTok、X/Twitter、YouTube 评论区</b>、彻底告别养号封号与代理池维护？只需在 <code>radar.yaml</code> 加一行 <code>provider: everyinfra</code>，即可通过按量美元接口接入 127 个平台（<code>$0/月</code> 固定月费，<code>$0.56/千次</code> 起）· <a href="https://everyinfra.com/en/docs?ref=d4-mag-radar-b1">接口文档</a>。</td>
   </tr>
 </table>
 

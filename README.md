@@ -12,7 +12,7 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
     <td width="252" valign="middle">
       <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
     </td>
-    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 126+ platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls) · <a href="https://everyinfra.com/en/docs?ref=d4-mag-radar-b1">API Docs</a>.</td>
+    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 127 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls) · <a href="https://everyinfra.com/en/docs?ref=d4-mag-radar-b1">API Docs</a>.</td>
   </tr>
 </table>
 
