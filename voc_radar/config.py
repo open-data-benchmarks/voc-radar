@@ -117,10 +117,10 @@ sources:
   github_issues:
     enabled: true
     queries:
-      - '"customsearch" "deprecated" OR "2027" in:title,body'
-      - '"Custom Search JSON API" "sunset" OR "alternative" in:title,body'
+      - '"Custom Search JSON API" "2027" in:title,body'
+      - '"Google Custom Search" "deprecated" in:title,body'
       - '"ENDPOINT_REMOVED" "firecrawl" in:title,body'
-      - '"crawl4ai" "credits" OR "pricing" OR "429" in:title,body'
+      - '"crawl4ai" "pricing" in:title,body'
     repos: []
 
   rss:

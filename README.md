@@ -63,7 +63,7 @@ uv tool install voc-radar
 # or: pip install voc-radar
 ```
 
-See real live output from running `voc-radar scan` across all 5 zero-key sources in [`examples/sample_digest.md`](./examples/sample_digest.md) (`83` deduplicated signals across `statuspage`, `hackernews`, `github_issues`, `rss`, and `reddit` in one pass, `0` errors), plus a dedicated [`examples/google_cse_sunset_radar.yaml`](./examples/google_cse_sunset_radar.yaml) preset & live capture in [`examples/google_cse_sunset_digest.md`](./examples/google_cse_sunset_digest.md) (`139` signals tracking the `2027-01-01` Google Custom Search JSON API sunset, Firecrawl `/v1` removals, and scraping API outages).
+See real live output from running `voc-radar scan` across all 5 zero-key sources in [`examples/sample_digest.md`](./examples/sample_digest.md) (`83` deduplicated signals across `statuspage`, `hackernews`, `github_issues`, `rss`, and `reddit` in one pass, `0` errors), plus a dedicated [`examples/google_cse_sunset_radar.yaml`](./examples/google_cse_sunset_radar.yaml) preset & live capture in [`examples/google_cse_sunset_digest.md`](./examples/google_cse_sunset_digest.md) (`135` signals tracking the `2027-01-01` Google Custom Search JSON API sunset, Firecrawl `/v1` removals, and scraping API outages).
 
 ### Zero-Config Preset: Google Custom Search JSON API (`2027-01-01` Sunset) Tracker
 

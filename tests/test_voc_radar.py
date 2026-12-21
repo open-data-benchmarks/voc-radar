@@ -435,7 +435,7 @@ sources:
         cfg = parse_config(load_yaml_text(get_preset_yaml("google-cse-sunset")))
         self.assertEqual(cfg.project, "google-cse-sunset-radar")
         self.assertIn("customsearch.googleapis.com", cfg.keywords)
-        self.assertTrue(any("customsearch" in q for q in cfg.github_queries))
+        self.assertTrue(any("Custom Search JSON API" in q for q in cfg.github_queries))
         self.assertEqual(get_preset_yaml("google-cse-sunset"), GOOGLE_CSE_SUNSET_YAML)
 
         with tempfile.TemporaryDirectory() as tmp:

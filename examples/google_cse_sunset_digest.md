@@ -1,9 +1,9 @@
 # `google-cse-sunset-radar` Daily VoC & Error Radar
 
-- **Generated**: `2026-12-21 17:12 UTC`
-- **Total Signals**: `139` (`139` net-new)
-- **Categories**: `outage`=91, `mention`=35, `bug_error`=10, `pricing_hike`=3
-- **Sources**: `statuspage`=63, `rss`=40, `github_issues`=26, `hackernews`=10
+- **Generated**: `2026-12-21 17:17 UTC`
+- **Total Signals**: `135` (`135` net-new)
+- **Categories**: `outage`=90, `mention`=32, `bug_error`=9, `pricing_hike`=3, `migration_intent`=1
+- **Sources**: `statuspage`=63, `rss`=40, `github_issues`=26, `hackernews`=6
 
 ## Statuspage Incidents & Degradations
 
@@ -29,20 +29,17 @@
 
 | Urgency | Category | Source | Title | Engagement | Link |
 |---:|---|---|---|---|---|
-| `56` | `outage` | `github:unclecode/crawl4ai` | Cache content files can remain empty after an interrupted write and be reused by later crawls | `1c / 0p` | [open](https://github.com/unclecode/crawl4ai/issues/2753) |
 | `56` | `outage` | `rss:status.iproyal.com` | Extended maintenance – ISP proxies in Germany and Japan | `0c / 0p` | [open](https://status.iproyal.com/incidents/5r7z97fkq18x) |
 | `53` | `outage` | `rss:status.serpapi.com` | [Google Finance API] Performance Degradation | `0c / 0p` | [open](https://status.serpapi.com/incidents/1pw1tx64816s) |
 | `52` | `outage` | `rss:status.jina.ai` | Partial outage: s.jina.ai | `0c / 0p` | [open](https://status.jina.ai/incidents/38yj4l2rknbs) |
-| `49` | `mention` | `github:intersoftdatalabs-in/percussioncms` | [8.2] Content Explorer — next product increments | `441c / 0p` | [open](https://github.com/intersoftdatalabs-in/percussioncms/issues/4530) |
 | `49` | `mention` | `github:williamxhero/WAG` | SPEC: 中文优先搜索供给增强（P0–P3） | `235c / 0p` | [open](https://github.com/williamxhero/WAG/issues/82) |
 | `47` | `outage` | `rss:status.serpapi.com` | [Google Flights API] Performance Degradation | `0c / 0p` | [open](https://status.serpapi.com/incidents/pmzgm5jmbjxc) |
 | `46` | `pricing_hike` | `github:mjj2-pro/ai-search-landscape-2026` | Section 7: sources for the Brave 38.0% and Google CSE sunset items | `1c / 0p` | [open](https://github.com/mjj2-pro/ai-search-landscape-2026/issues/2) |
-| `46` | `pricing_hike` | `github:mjj2-pro/ai-search-landscape-2026` | Section 7: sources for the Brave 38.0% and Google CSE sunset items | `0c / 0p` | [open](https://github.com/mjj2-pro/ai-search-landscape-2026/issues/1) |
 | `46` | `outage` | `rss:status.serpapi.com` | Irrelevant/poisoned search results returned intermittently | `0c / 0p` | [open](https://status.serpapi.com/incidents/whqvwk9d9wg5) |
 | `46` | `outage` | `rss:status.jina.ai` | Degraded performance: jina-clip-v2 | `0c / 0p` | [open](https://status.jina.ai/incidents/my5lqwg6hqsp) |
 | `46` | `outage` | `rss:status.jina.ai` | Degraded performance: jina-reranker-v2-base-multilingual | `0c / 0p` | [open](https://status.jina.ai/incidents/kpnfswsnfq2j) |
-| `45` | `bug_error` | `github:unclecode/crawl4ai` | [Bug]: HTTP error pages are cached and returned as successful results after the site recovers | `1c / 0p` | [open](https://github.com/unclecode/crawl4ai/issues/2758) |
-| `45` | `mention` | `github:lfnovo/content-core` | Firecrawl and Crawl4AI: environment variables override values passed in the config | `0c / 0p` | [open](https://github.com/lfnovo/content-core/issues/138) |
+| `46` | `pricing_hike` | `github:mjj2-pro/ai-search-landscape-2026` | Section 7: sources for the Brave 38.0% and Google CSE sunset items | `0c / 0p` | [open](https://github.com/mjj2-pro/ai-search-landscape-2026/issues/1) |
+| `40` | `migration_intent` | `github:dieghernan/chulapa2` | Audit the inherited metadata and integrations | `21c / 0p` | [open](https://github.com/dieghernan/chulapa2/issues/58) |
 | `40` | `outage` | `rss:status.apify.com` | Degraded Actor performance | `0c / 0p` | [open](https://status.apify.com/incidents/wlx3b110045d) |
 | `40` | `outage` | `rss:status.apify.com` | Security incident | `0c / 0p` | [open](https://status.apify.com/incidents/sxd1dj5j6749) |
 | `40` | `outage` | `rss:status.apify.com` | Elevated errors in Actor runs | `0c / 0p` | [open](https://status.apify.com/incidents/vd63y5355cv2) |
@@ -59,10 +56,13 @@
 | `40` | `outage` | `rss:status.iproyal.com` | Degraded performance — Brazil ISP proxies | `0c / 0p` | [open](https://status.iproyal.com/incidents/hwzr2pfbbqpg) |
 | `40` | `outage` | `rss:status.iproyal.com` | Partial outage — datacenter proxies (US, Brazil, Hong Kong) | `0c / 0p` | [open](https://status.iproyal.com/incidents/fxf8nm2ktrwn) |
 | `40` | `outage` | `rss:status.jina.ai` | Degraded performance: s.jina.ai | `0c / 0p` | [open](https://status.jina.ai/incidents/tqhy6cz9jqw7) |
+| `40` | `outage` | `rss:status.jina.ai` | Degraded performance: s.jina.ai | `0c / 0p` | [open](https://status.jina.ai/incidents/3z8s6mfbphtl) |
+| `40` | `outage` | `rss:status.jina.ai` | Degraded performance: jina-clip-v2 | `0c / 0p` | [open](https://status.jina.ai/incidents/6dpvhzzvmzl6) |
+| `40` | `outage` | `rss:status.jina.ai` | Degraded performance: jina-clip-v2 | `0c / 0p` | [open](https://status.jina.ai/incidents/vz71sw9114xr) |
 
 ## Non-Fatal Fetch Warnings
 
-- `reddit/r/LocalLLaMA: HTTP 530 across JSON/RSS/ArcticShift`
-- `reddit/r/SaaS: HTTP 530 across JSON/RSS/ArcticShift`
 - `reddit/r/seo: HTTP 530 across JSON/RSS/ArcticShift`
 - `reddit/r/webdev: HTTP 530 across JSON/RSS/ArcticShift`
+- `reddit/r/LocalLLaMA: HTTP 530 across JSON/RSS/ArcticShift`
+- `reddit/r/SaaS: HTTP 530 across JSON/RSS/ArcticShift`
