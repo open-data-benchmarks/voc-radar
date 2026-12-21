@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/voc-radar/main/assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/voc-radar/main/assets/banner-light.png" />
+    <img alt="voc-radar — Catch Pain Signals Across HN & GitHub" src="https://raw.githubusercontent.com/open-data-benchmarks/voc-radar/main/assets/banner-light.png" width="100%" />
+  </picture>
+</p>
+
 # voc-radar
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
