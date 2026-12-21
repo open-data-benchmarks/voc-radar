@@ -7,7 +7,7 @@ import sys
 from typing import Any
 
 from . import __version__
-from .config import DEFAULT_RADAR_YAML, load_config, parse_config
+from .config import DEFAULT_RADAR_YAML, PRESETS, get_preset_yaml, load_config, parse_config
 from .digest import render_markdown_digest, to_json, to_jsonl, to_yaml
 from .engine import run_scan
 from .mcp import serve_stdio
@@ -92,12 +92,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p_init = sub.add_parser("init", help="Write starter radar.yaml (and optional GitHub Actions workflow)")
     p_init.add_argument("--path", default="radar.yaml", help="Target YAML config path")
+    p_init.add_argument("--preset", default="default", choices=sorted(PRESETS.keys()), help="Built-in YAML preset (default or google-cse-sunset)")
     p_init.add_argument("--force", action="store_true", help="Overwrite existing config file")
     p_init.add_argument("--with-gha", action="store_true", help="Also write .github/workflows/voc-radar.yml")
     _add_format_flags(p_init)
 
     p_scan = sub.add_parser("scan", help="Scan enabled sources, deduplicate into SQLite, emit digest & alerts")
     p_scan.add_argument("-c", "--config", default="radar.yaml", help="Path to radar.yaml")
+    p_scan.add_argument("--preset", default="default", choices=sorted(PRESETS.keys()), help="Zero-config fallback preset when radar.yaml is omitted")
     p_scan.add_argument("--db", default="", help="Override SQLite DB path")
     p_scan.add_argument("-k", "--keyword", action="append", default=[], help="Override/append keyword(s)")
     p_scan.add_argument("-o", "--out", default="", help="Write Markdown digest to file")
@@ -146,15 +148,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Config already exists: {target} (pass --force to overwrite)", file=sys.stderr)
             return 2
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(DEFAULT_RADAR_YAML, encoding="utf-8")
+        target.write_text(get_preset_yaml(args.preset), encoding="utf-8")
         written = [str(target)]
         if args.with_gha:
             gha_path = target.parent / ".github" / "workflows" / "voc-radar.yml"
             gha_path.parent.mkdir(parents=True, exist_ok=True)
             gha_path.write_text(GHA_CRON_TEMPLATE, encoding="utf-8")
             written.append(str(gha_path))
-        payload = {"ok": True, "created": written, "next": f"voc-radar scan --config {target}"}
-        _emit(payload, fmt=fmt, markdown_text=f"Initialized: {', '.join(written)}\nNext: voc-radar scan --config {target}\n")
+        payload = {"ok": True, "preset": args.preset, "created": written, "next": f"voc-radar scan --config {target}"}
+        _emit(payload, fmt=fmt, markdown_text=f"Initialized ({args.preset}): {', '.join(written)}\nNext: voc-radar scan --config {target}\n")
         return 0
 
     if args.cmd == "providers":
@@ -216,8 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         _emit({"project": project, "count": len(items), "signals": [i.to_dict() for i in items]}, fmt=fmt, markdown_text=md)
         return 0
 
+    preset_name = getattr(args, "preset", "default")
     cfg_path = Path(args.config)
-    cfg = load_config(cfg_path) if cfg_path.exists() else parse_config(load_yaml_text(DEFAULT_RADAR_YAML))
+    if preset_name != "default" and args.config == "radar.yaml":
+        cfg = parse_config(load_yaml_text(get_preset_yaml(preset_name)))
+    else:
+        cfg = load_config(cfg_path) if cfg_path.exists() else parse_config(load_yaml_text(get_preset_yaml(preset_name)))
     if args.db:
         cfg.db_path = args.db
 

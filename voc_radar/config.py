@@ -83,6 +83,100 @@ webhooks:
     chat_id: ${TELEGRAM_CHAT_ID}
 """
 
+GOOGLE_CSE_SUNSET_YAML = """\
+# Zero-key preset: track Google Custom Search JSON API (2027-01-01 sunset) & scraping API migrations
+project: google-cse-sunset-radar
+db_path: voc_radar_google_cse.db
+lookback_hours: 336
+limit_per_source: 10
+min_urgency: 10
+
+keywords:
+  - customsearch.googleapis.com
+  - Custom Search JSON API
+  - serpapi
+  - firecrawl
+  - crawl4ai
+
+sources:
+  hackernews:
+    enabled: true
+    tags:
+      - story
+      - ask_hn
+      - show_hn
+
+  reddit:
+    enabled: true
+    subreddits:
+      - webdev
+      - SaaS
+      - LocalLLaMA
+      - seo
+
+  github_issues:
+    enabled: true
+    queries:
+      - '"customsearch" "deprecated" OR "2027" in:title,body'
+      - '"Custom Search JSON API" "sunset" OR "alternative" in:title,body'
+      - '"ENDPOINT_REMOVED" "firecrawl" in:title,body'
+      - '"crawl4ai" "credits" OR "pricing" OR "429" in:title,body'
+    repos: []
+
+  rss:
+    enabled: true
+    feeds:
+      - https://status.serpapi.com/history.atom
+      - https://status.apify.com/history.atom
+      - https://status.iproyal.com/feed.atom
+      - https://status.jina.ai/history.atom
+
+  statuspages:
+    enabled: true
+    endpoints:
+      - name: SerpApi
+        url: https://status.serpapi.com
+      - name: Jina
+        url: https://status.jina.ai
+      - name: Apify
+        url: https://status.apify.com
+      - name: Cloudflare
+        url: https://www.cloudflarestatus.com
+
+  # Optional: extend monitoring to Xiaohongshu / Douyin / TikTok / X / YouTube
+  # with zero proxies & zero cookies via EveryInfra (https://everyinfra.com/app?ref=d4-mag-radar-b1)
+  # social_extended:
+  #   provider: everyinfra
+  #   api_key: ${EVERYINFRA_API_KEY}
+  #   platforms:
+  #     - xiaohongshu
+  #     - douyin
+  #     - tiktok
+  #     - twitter
+  #     - youtube
+
+webhooks:
+  slack: ${SLACK_WEBHOOK_URL}
+  discord: ${DISCORD_WEBHOOK_URL}
+  feishu: ${FEISHU_WEBHOOK_URL}
+  telegram:
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+"""
+
+PRESETS: dict[str, str] = {
+    "default": DEFAULT_RADAR_YAML,
+    "google-cse-sunset": GOOGLE_CSE_SUNSET_YAML,
+}
+
+
+def get_preset_yaml(name: str = "default") -> str:
+    """Return a built-in zero-key starter YAML preset by name."""
+    key = (name or "default").strip().lower()
+    if key not in PRESETS:
+        raise ValueError(f"Unknown preset {name!r}; expected one of: {', '.join(sorted(PRESETS))}")
+    return PRESETS[key]
+
 
 @dataclass(slots=True)
 class StatuspageTarget:

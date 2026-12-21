@@ -7,7 +7,7 @@ import sys
 from typing import Any
 
 from . import __version__
-from .config import DEFAULT_RADAR_YAML, load_config, parse_config
+from .config import DEFAULT_RADAR_YAML, PRESETS, get_preset_yaml, load_config, parse_config
 from .digest import render_markdown_digest
 from .engine import run_scan
 from .store import RadarStore
@@ -16,9 +16,15 @@ from .yaml_lite import load_yaml_text
 MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "voc_radar_init_config",
-        "description": "Return a ready-to-run zero-key radar.yaml configuration template.",
+        "description": "Return a ready-to-run zero-key radar.yaml configuration template (supports preset='default' or 'google-cse-sunset').",
         "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "preset": {"type": "string", "enum": sorted(PRESETS.keys()), "default": "default"},
+            },
+            "additionalProperties": False,
+        },
     },
     {
         "name": "voc_radar_scan",
@@ -28,6 +34,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "config_path": {"type": "string", "description": "Optional path to radar.yaml"},
+                "preset": {"type": "string", "enum": sorted(PRESETS.keys()), "default": "default"},
                 "keywords": {"type": "array", "items": {"type": "string"}, "description": "Override keywords"},
                 "dry_run": {"type": "boolean", "default": False},
             },
@@ -85,13 +92,14 @@ def handle_mcp_request(req: dict[str, Any]) -> dict[str, Any] | None:
         args = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
         try:
             if name == "voc_radar_init_config":
-                text = DEFAULT_RADAR_YAML
+                text = get_preset_yaml(str(args.get("preset") or "default"))
             elif name == "voc_radar_scan":
                 cfg_path = args.get("config_path")
+                preset_name = str(args.get("preset") or "default")
                 cfg = (
                     load_config(str(cfg_path))
                     if cfg_path and Path(str(cfg_path)).exists()
-                    else parse_config(load_yaml_text(DEFAULT_RADAR_YAML))
+                    else parse_config(load_yaml_text(get_preset_yaml(preset_name)))
                 )
                 if isinstance(args.get("keywords"), list) and args["keywords"]:
                     cfg.keywords = [str(k) for k in args["keywords"] if str(k).strip()]

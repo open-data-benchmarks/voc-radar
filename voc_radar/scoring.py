@@ -13,7 +13,7 @@ CATEGORY_PATTERNS: tuple[tuple[str, int, re.Pattern[str]], ...] = (
         40,
         re.compile(
             r"\b(outage|down|partial outage|major outage|service disruption|unavailable|"
-            r"degraded|502|503|504|529|5xx|incident|postmortem)\b",
+            r"extended maintenance|degraded|502|503|504|529|5xx|incident|postmortem)\b",
             re.IGNORECASE,
         ),
     ),
@@ -30,8 +30,8 @@ CATEGORY_PATTERNS: tuple[tuple[str, int, re.Pattern[str]], ...] = (
         "pricing_hike",
         30,
         re.compile(
-            r"\b(price hike|pricing change|too expensive|overpriced|billing spike|"
-            r"unexpected bill|deprecated|sunset(?:ting)?|shutting down|end of life|eol)\b",
+            r"\b(price hike|pricing change|pricing hike|credit multiplier|too expensive|overpriced|billing spike|"
+            r"unexpected bill|deprecated|sunset(?:ting|s)?|shutting down|end of life|eol)\b",
             re.IGNORECASE,
         ),
     ),
@@ -49,7 +49,7 @@ CATEGORY_PATTERNS: tuple[tuple[str, int, re.Pattern[str]], ...] = (
         22,
         re.compile(
             r"\b(timeout|timed out|broken|crash(?:ing|ed)?|exception|failing|failure|"
-            r"404 not found|bug|regression|connection reset)\b",
+            r"404 not found|410(?: gone)?|endpoint[_ ]removed|bug|regression|connection reset)\b",
             re.IGNORECASE,
         ),
     ),

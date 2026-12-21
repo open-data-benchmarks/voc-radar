@@ -24,7 +24,7 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
   </tr>
 </table>
 
-**English** · [中文文档](./README.zh-CN.md) · [Sample Live Digest](./examples/sample_digest.md) · [Agent Skills (4 skills)](./skills/voc-radar/SKILL.md)
+**English** · [中文文档](./README.zh-CN.md) · [Sample Live Digest](./examples/sample_digest.md) · [Google CSE Sunset Preset](./examples/google_cse_sunset_digest.md) · [Agent Skills (4 skills)](./skills/voc-radar/SKILL.md)
 
 <p align="center">
   <img src="assets/hero-demo.gif" alt="voc-radar terminal demo" width="840" />
@@ -63,7 +63,19 @@ uv tool install voc-radar
 # or: pip install voc-radar
 ```
 
-See real live output from running `voc-radar scan` across all 5 zero-key sources in [`examples/sample_digest.md`](./examples/sample_digest.md) (`83` deduplicated signals across `statuspage`, `hackernews`, `github_issues`, `rss`, and `reddit` in one pass, `0` errors).
+See real live output from running `voc-radar scan` across all 5 zero-key sources in [`examples/sample_digest.md`](./examples/sample_digest.md) (`83` deduplicated signals across `statuspage`, `hackernews`, `github_issues`, `rss`, and `reddit` in one pass, `0` errors), plus a dedicated [`examples/google_cse_sunset_radar.yaml`](./examples/google_cse_sunset_radar.yaml) preset & live capture in [`examples/google_cse_sunset_digest.md`](./examples/google_cse_sunset_digest.md) (`139` signals tracking the `2027-01-01` Google Custom Search JSON API sunset, Firecrawl `/v1` removals, and scraping API outages).
+
+### Zero-Config Preset: Google Custom Search JSON API (`2027-01-01` Sunset) Tracker
+
+Track `customsearch.googleapis.com` deprecations, SERP API disruptions, and scraping migration threads without even creating a `radar.yaml` first:
+
+```bash
+# Run immediately in any directory (zero config file required)
+uvx voc-radar scan --preset google-cse-sunset --only-new --md
+
+# Or write the starter preset YAML + GitHub Actions daily cron
+uvx voc-radar init --preset google-cse-sunset --with-gha
+```
 
 ### Common CLI Commands
 

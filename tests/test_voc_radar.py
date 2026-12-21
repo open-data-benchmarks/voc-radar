@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 from voc_radar.cli import main as cli_main
-from voc_radar.config import DEFAULT_RADAR_YAML, load_config, parse_config
+from voc_radar.config import DEFAULT_RADAR_YAML, GOOGLE_CSE_SUNSET_YAML, get_preset_yaml, load_config, parse_config
 from voc_radar.digest import render_markdown_digest, to_yaml
 from voc_radar.engine import run_scan
 from voc_radar.mcp import handle_mcp_request
@@ -430,6 +430,67 @@ sources:
             }
         )
         self.assertIn("sources:", call_resp["result"]["content"][0]["text"])
+
+    def test_google_cse_sunset_preset_cli_mcp_and_scoring(self):
+        cfg = parse_config(load_yaml_text(get_preset_yaml("google-cse-sunset")))
+        self.assertEqual(cfg.project, "google-cse-sunset-radar")
+        self.assertIn("customsearch.googleapis.com", cfg.keywords)
+        self.assertTrue(any("customsearch" in q for q in cfg.github_queries))
+        self.assertEqual(get_preset_yaml("google-cse-sunset"), GOOGLE_CSE_SUNSET_YAML)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "cse.yaml"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli_main(["init", "--preset", "google-cse-sunset", "--path", str(cfg_path)])
+            self.assertEqual(rc, 0)
+            self.assertEqual(load_config(cfg_path).project, "google-cse-sunset-radar")
+
+            # Zero-config scan works without creating radar.yaml in cwd
+            buf2 = io.StringIO()
+            with redirect_stdout(buf2):
+                rc2 = cli_main(["scan", "--preset", "google-cse-sunset", "--dry-run", "--json"])
+            self.assertEqual(rc2, 0)
+            data = json.loads(buf2.getvalue())
+            self.assertTrue(data["dry_run"])
+            self.assertEqual(data["project"], "google-cse-sunset-radar")
+
+        mcp_preset = handle_mcp_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "voc_radar_init_config", "arguments": {"preset": "google-cse-sunset"}},
+            }
+        )
+        self.assertIn("google-cse-sunset-radar", mcp_preset["result"]["content"][0]["text"])
+
+        now = datetime.now(timezone.utc)
+        now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        gone_item = classify_and_score(
+            SignalItem(
+                source="github_issues",
+                platform="github:org/app",
+                external_id="410-1",
+                title="Firecrawl /v1/scrape 410 ENDPOINT_REMOVED",
+                url="https://github.com/org/app/issues/1",
+                published_at=now_iso,
+            ),
+            now=now,
+        )
+        self.assertEqual(gone_item.category, "bug_error")
+        maint_item = classify_and_score(
+            SignalItem(
+                source="rss",
+                platform="rss:status.iproyal.com",
+                external_id="maint-1",
+                title="Extended maintenance – ISP proxies in Germany and Japan",
+                url="https://status.iproyal.com/incidents/5r7z97fkq18x",
+                published_at=now_iso,
+            ),
+            now=now,
+        )
+        self.assertEqual(maint_item.category, "outage")
 
 
 if __name__ == "__main__":

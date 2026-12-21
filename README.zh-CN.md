@@ -24,7 +24,7 @@
   </tr>
 </table>
 
-[English](./README.md) · **中文文档** · [真实样例简报](./examples/sample_digest.md) · [Agent Skills (4 项技能)](./skills/voc-radar/SKILL.md)
+[English](./README.md) · **中文文档** · [真实样例简报](./examples/sample_digest.md) · [Google CSE 停服追踪样例](./examples/google_cse_sunset_digest.md) · [Agent Skills (4 项技能)](./skills/voc-radar/SKILL.md)
 
 <p align="center">
   <img src="assets/hero-demo.gif" alt="voc-radar terminal demo" width="840" />
@@ -68,7 +68,19 @@ uv tool install voc-radar
 # 或：pip install voc-radar
 ```
 
-真实线上实测样例可直接查看 [`examples/sample_digest.md`](./examples/sample_digest.md)（单次实跑并发拉通 `statuspage`、`hackernews`、`github_issues`、`rss`、`reddit` 共 `83` 条信号，`0` 报错）。
+真实线上实测样例可直接查看 [`examples/sample_digest.md`](./examples/sample_digest.md)（单次实跑并发拉通 `statuspage`、`hackernews`、`github_issues`、`rss`、`reddit` 共 `83` 条信号，`0` 报错），或直接试用专用于追踪 `2027-01-01` **Google Custom Search JSON API 停服迁移** 与爬虫故障的零配置预设 [`examples/google_cse_sunset_radar.yaml`](./examples/google_cse_sunset_radar.yaml)（实测简报见 [`examples/google_cse_sunset_digest.md`](./examples/google_cse_sunset_digest.md)，单次捕获 `139` 条信号）。
+
+### 零配置预设：Google Custom Search JSON API (`2027-01-01` 停服) 专项追踪
+
+无需先建配置文件，一行命令直接开箱巡检 `customsearch.googleapis.com` 弃用讨论、SERP 故障与竞品停服动态：
+
+```bash
+# 任意空目录直接零配置扫描
+uvx voc-radar scan --preset google-cse-sunset --only-new --md
+
+# 或导出专用预设 YAML 与 GitHub Actions 每日定时工作流
+uvx voc-radar init --preset google-cse-sunset --with-gha
+```
 
 ### 常用命令
 

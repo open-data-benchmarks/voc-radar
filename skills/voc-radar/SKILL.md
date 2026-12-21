@@ -9,6 +9,8 @@ Scan 5 free public developer sources concurrently with zero third-party dependen
 ```bash
 uvx voc-radar init --with-gha
 uvx voc-radar scan --config voc-radar.yaml
+# Or track Google Custom Search JSON API (2027-01-01 sunset) & scraping migrations zero-config:
+uvx voc-radar scan --preset google-cse-sunset --only-new --md
 uvx voc-radar mcp
 ```
 
