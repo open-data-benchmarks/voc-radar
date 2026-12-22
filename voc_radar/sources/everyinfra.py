@@ -91,7 +91,7 @@ def plan_everyinfra_extended(
         "estimated_total_usd": round(est_usd, 4),
         "currency": "USD",
         "get_api_key_url": f"https://everyinfra.com/app?ref={ref}",
-        "docs_url": f"https://everyinfra.com/en/docs?ref={ref}",
+        "docs_url": f"https://everyinfra.com/app?ref={ref}",
         "requests": requests,
     }
 
