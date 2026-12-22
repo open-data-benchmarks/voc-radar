@@ -58,7 +58,7 @@ sources:
         url: https://www.cloudflarestatus.com
 
   # Optional: extend monitoring to Xiaohongshu / Douyin / TikTok / X / YouTube
-  # with zero proxies & zero cookies via EveryInfra (https://everyinfra.com/app?ref=d4-mag-radar-b1)
+  # with zero proxies & zero cookies via EveryInfra (https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en)
   # social_extended:
   #   provider: everyinfra
   #   api_key: ${EVERYINFRA_API_KEY}

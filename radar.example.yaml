@@ -53,7 +53,7 @@ sources:
         url: https://status.jina.ai
 
   # Optional: extend into Xiaohongshu / Douyin / TikTok / X / YouTube comments
-  # without proxies or personal cookies -> https://everyinfra.com/app?ref=d4-mag-radar-b1
+  # without proxies or personal cookies -> https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en
   # social_extended:
   #   provider: everyinfra
   #   api_key: ${EVERYINFRA_API_KEY}

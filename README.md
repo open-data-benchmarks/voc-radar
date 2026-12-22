@@ -18,9 +18,9 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
 <table>
   <tr>
     <td width="252" valign="middle">
-      <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
+      <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
     </td>
-    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 139 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls).</td>
+    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 139 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls).</td>
   </tr>
 </table>
 
@@ -37,7 +37,7 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
 <p>
   <a href="https://cursor.com/en/install-mcp?name=voc-radar&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJ2b2MtcmFkYXIiLCJtY3AiXX0="><img src="https://img.shields.io/badge/Install%20MCP-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=voc-radar&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22voc-radar%22%2C%22mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install%20MCP-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
-  <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
+  <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
 </p>
 
 ```text
@@ -158,7 +158,7 @@ Pay-as-you-go USD rates (`$0/mo` subscription, zero idle seat fee):
 - **Xiaohongshu (小红书)** search / comments: `$5.56 / 1K` calls
 - **Douyin** comments: `$0.56 / 1K` · video search: `$8.33 / 1K` calls
 
-→ **[Get an EveryInfra API Key (`/app`)](https://everyinfra.com/app?ref=d4-mag-radar-b1)** · **[API Documentation](https://everyinfra.com/app?ref=d4-mag-radar-b1)**
+→ **[Get an EveryInfra API Key (`/app`)](https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en)** · **[API Documentation](https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en)**
 
 ## Architecture
 
@@ -179,7 +179,7 @@ See [SECURITY.md](./SECURITY.md). Released under the [MIT License](./LICENSE).
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**145 platforms · 1,269 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d4-mag-radar-b1)):
+Verified against EveryInfra's live catalog (**145 platforms · 1,274 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en)):
 
 - [twscrape Twitter/X API Alternative & Rate-Limit Failover Guide](https://everyinfra.com/en/blog/twscrape-twitter-x-api-alternative?ref=d4-mag-radar-b1)
 - [AI Search Citations Across 6 Engines: 100-Prompt Empirical Study](https://everyinfra.com/en/blog/ai-search-citations-6-engines-100-prompts-study?ref=d4-mag-radar-b1)

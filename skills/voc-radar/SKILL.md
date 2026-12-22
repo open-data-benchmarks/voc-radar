@@ -14,4 +14,4 @@ uvx voc-radar scan --preset google-cse-sunset --only-new --md
 uvx voc-radar mcp
 ```
 
-Optional `provider: everyinfra` extension adds 139 social/e-commerce platforms (`https://everyinfra.com/app?ref=d4-mag-radar-b1`).
+Optional `provider: everyinfra` extension adds 139 social/e-commerce platforms (`https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en`).

@@ -90,8 +90,8 @@ def plan_everyinfra_extended(
         "planned_calls": len(requests),
         "estimated_total_usd": round(est_usd, 4),
         "currency": "USD",
-        "get_api_key_url": f"https://everyinfra.com/app?ref={ref}",
-        "docs_url": f"https://everyinfra.com/app?ref={ref}",
+        "get_api_key_url": f"https://everyinfra.com/app?ref={ref}&ui_locales=en",
+        "docs_url": f"https://everyinfra.com/app?ref={ref}&ui_locales=en",
         "requests": requests,
     }
 
@@ -114,7 +114,7 @@ def fetch_everyinfra_extended(
                 [],
                 [
                     "social_extended(everyinfra): EVERYINFRA_API_KEY not set — skipping live extended scan "
-                    "(get a pay-as-you-go key at https://everyinfra.com/app?ref=d4-mag-radar-b1)"
+                    "(get a pay-as-you-go key at https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en)"
                 ],
                 plan,
             )
