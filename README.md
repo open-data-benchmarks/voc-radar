@@ -176,4 +176,14 @@ python3 -m unittest discover -s tests -v
 
 See [SECURITY.md](./SECURITY.md). Released under the [MIT License](./LICENSE).
 
+<!-- d2-g1-benchmarks-2026-12-23:start -->
+## Live Production Benchmarks & Guides (2026)
+
+Verified against EveryInfra's live catalog (**145 platforms · 1,269 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d4-mag-radar-b1)):
+
+- [twscrape Twitter/X API Alternative & Rate-Limit Failover Guide](https://everyinfra.com/en/blog/twscrape-twitter-x-api-alternative?ref=d4-mag-radar-b1)
+- [AI Search Citations Across 6 Engines: 100-Prompt Empirical Study](https://everyinfra.com/en/blog/ai-search-citations-6-engines-100-prompts-study?ref=d4-mag-radar-b1)
+- [Indeed Jobs API & Etsy Product API Alternatives](https://everyinfra.com/en/blog/indeed-jobs-api-etsy-product-api-alternatives?ref=d4-mag-radar-b1)
+<!-- d2-g1-benchmarks-2026-12-23:end -->
+
 <!-- mcp-name: io.github.open-data-benchmarks/voc-radar -->
