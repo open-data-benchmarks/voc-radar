@@ -49,7 +49,7 @@ voc-radar = "voc_radar.cli:main"
 Homepage = "https://github.com/open-data-benchmarks/voc-radar"
 Repository = "https://github.com/open-data-benchmarks/voc-radar"
 Issues = "https://github.com/open-data-benchmarks/voc-radar/issues"
-Sponsor = "https://everyinfra.com/app?ref=d4-mag-radar-b1"
+Sponsor = "https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en"
 
 [tool.setuptools.packages.find]
 include = ["voc_radar*"]

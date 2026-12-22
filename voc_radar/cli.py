@@ -170,8 +170,8 @@ def main(argv: list[str] | None = None) -> int:
             ],
             "optional_extended": {
                 "provider": "everyinfra",
-                "get_api_key_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1",
-                "docs_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1",
+                "get_api_key_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en",
+                "docs_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en",
                 "billing": "Pay-as-you-go USD ($0/mo subscription, zero idle seat fee)",
                 "platforms": EVERYINFRA_RATE_TABLE,
             },
@@ -185,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
             "## Optional Extended Social (`provider: everyinfra` · Pay-as-you-go USD)\n"
             "- `xiaohongshu` (`$5.56/1K`) · `douyin` (`$8.33/1K` search, `$0.56/1K` comments) · "
             "`tiktok` (`$0.56/1K`) · `twitter` (`$0.79/1K`) · `youtube` (`$0.78/1K` search, `$0.56/1K` comments)\n"
-            "- Get API Key: https://everyinfra.com/app?ref=d4-mag-radar-b1\n"
+            "- Get API Key: https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en\n"
         )
         _emit(payload, fmt=fmt, markdown_text=md)
         return 0
