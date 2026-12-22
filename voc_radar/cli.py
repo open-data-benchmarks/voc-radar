@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
             "optional_extended": {
                 "provider": "everyinfra",
                 "get_api_key_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1",
-                "docs_url": "https://everyinfra.com/en/docs?ref=d4-mag-radar-b1",
+                "docs_url": "https://everyinfra.com/app?ref=d4-mag-radar-b1",
                 "billing": "Pay-as-you-go USD ($0/mo subscription, zero idle seat fee)",
                 "platforms": EVERYINFRA_RATE_TABLE,
             },

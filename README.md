@@ -20,7 +20,7 @@ A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie fou
     <td width="252" valign="middle">
       <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
     </td>
-    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 127 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls) · <a href="https://everyinfra.com/en/docs?ref=d4-mag-radar-b1">API Docs</a>.</td>
+    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 139 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls).</td>
   </tr>
 </table>
 
@@ -141,7 +141,7 @@ Pay-as-you-go USD rates (`$0/mo` subscription, zero idle seat fee):
 - **Xiaohongshu (小红书)** search / comments: `$5.56 / 1K` calls
 - **Douyin** comments: `$0.56 / 1K` · video search: `$8.33 / 1K` calls
 
-→ **[Get an EveryInfra API Key (`/app`)](https://everyinfra.com/app?ref=d4-mag-radar-b1)** · **[API Documentation](https://everyinfra.com/en/docs?ref=d4-mag-radar-b1)**
+→ **[Get an EveryInfra API Key (`/app`)](https://everyinfra.com/app?ref=d4-mag-radar-b1)** · **[API Documentation](https://everyinfra.com/app?ref=d4-mag-radar-b1)**
 
 ## Architecture
 
