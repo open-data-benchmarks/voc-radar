@@ -1,3 +1,17 @@
+# voc-radar
+
+[![PyPI](https://img.shields.io/pypi/v/voc-radar)](https://pypi.org/project/voc-radar/) [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#features) [![CI](https://github.com/open-data-benchmarks/voc-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/voc-radar/actions/workflows/ci.yml) · **English** · [中文](./README.zh-CN.md)
+
+<!-- d2-top15-funnel-v2 -->
+**Pain → Fix:** `Missed HN/GitHub outage threads & locked X/Reddit/TikTok VoC feeds` → **Scan HN/GitHub free locally, and extend to X/Reddit/TikTok/XHS via 1 API key (`156` platforms / `1,595` endpoints + `17` AI search tools)**.
+
+```bash
+uvx voc-radar scan --dry-run --json
+export EVERYINFRA_API_KEY="ei_live_paste_key_from_app"
+curl -sS -X POST https://api.everyinfra.com/api/v1/social -H "Authorization: Bearer $EVERYINFRA_API_KEY" -H "Content-Type: application/json" -d '{"platform":"reddit","action":"search","params":{"keyword":"api rate limit"}}'
+```
+
+> **Run line 3 in 30 seconds:** **[Get Bearer API Key (`/app`) →](https://everyinfra.com/app?ref=d2-mag-radar-b2&ui_locales=en)** — `$0/mo` subscription, USD pay-as-you-go from `$0.56/1K`, non-expiring top-ups from `$10` (`422` & empty sync results `$0`). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-data-benchmarks/voc-radar/main/assets/banner-dark.png" />
@@ -5,26 +19,6 @@
     <img alt="voc-radar — Catch Pain Signals Across HN & GitHub" src="https://raw.githubusercontent.com/open-data-benchmarks/voc-radar/main/assets/banner-light.png" width="100%" />
   </picture>
 </p>
-
-# voc-radar
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)](https://www.python.org/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0_runtime-success.svg)](#features)
-[![CI](https://github.com/open-data-benchmarks/voc-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/voc-radar/actions/workflows/ci.yml)
-
-A terminal-first, **zero-API-key VoC, outage & pain-signal radar** for indie founders, DevRel teams, and AI agents — declare one `radar.yaml`, scan **Reddit, Hacker News, GitHub Issues, RSS/Atom, and Statuspage JSON**, deduplicate locally in SQLite, generate Markdown daily briefings, and push alerts to **Slack, Discord, Feishu (Lark), and Telegram**. Install: `uv tool install voc-radar`.
-
-<table>
-  <tr>
-    <td width="252" valign="middle">
-      <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/everyinfra-logo-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/everyinfra-logo-light.png"><img src="assets/everyinfra-logo-light.png" width="240" alt="EveryInfra"></picture></a>
-    </td>
-    <td valign="middle"><b>Sponsored by <a href="https://everyinfra.com/app?ref=d4-mag-radar-b1&ui_locales=en">EveryInfra</a></b> — Need to extend <code>voc-radar</code> to <b>Xiaohongshu (小红书), Douyin, TikTok, X/Twitter, and YouTube comments</b> without proxy pools or personal browser cookies? Add one line (<code>provider: everyinfra</code>) in <code>radar.yaml</code> to access 139 platforms via one pay-as-you-go USD API &amp; MCP (<code>$0/mo</code> subscription, from <code>$0.56/1K</code> calls).</td>
-  </tr>
-</table>
-
-**English** · [中文文档](./README.zh-CN.md) · [Sample Live Digest](./examples/sample_digest.md) · [Google CSE Sunset Preset](./examples/google_cse_sunset_digest.md) · [Agent Skills (4 skills)](./skills/voc-radar/SKILL.md)
 
 <p align="center">
   <img src="assets/hero-demo.gif" alt="voc-radar terminal demo" width="840" />
